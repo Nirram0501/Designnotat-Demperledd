@@ -22,14 +22,15 @@ def gjennomsnitt_av_topper(tid, signal, freq=1000):
     return peak_values.mean()
 
 
-#finner toppunker med funksjonen: gjennomsnitt_av_topper
+#Finner toppunker med funksjonen: gjennomsnitt_av_topper
 max_max = gjennomsnitt_av_topper(wave_max["tid"], wave_max["volt"])
 max_min = gjennomsnitt_av_topper(wave_min["tid"], wave_min["volt"])
 
-
+#Regner ut makimum og minimumsverdier som desibel
 min_db = np.log10(max_min) * 20
 max_db = np.log10(max_max) * 20
 
+#Printer resultatet til terminalen
 print(f"Gjennomsnittlig topp (maks) er {round(max_max,3)} mV, som gir {max_db:.2f} dB")
 print(f"Gjennomsnittlig topp (min)  er {round(max_min,3)} mV, som gir {min_db:.2f} dB")
 
